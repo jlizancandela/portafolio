@@ -1,0 +1,68 @@
+---
+import "../styles/portfolio.css";
+---
+
+<!doctype html>
+<html lang="es" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Mensaje enviado | Jorge Lizán</title>
+    <script is:inline>
+      document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "system";
+    </script>
+  </head>
+  <body>
+    <main class="confirmation">
+      <h1>¡Gracias por escribirme!</h1>
+      <p class="confirmation-message">
+        He recibido tu mensaje. Te responderé al correo que dejaste en el formulario.
+      </p>
+      <p class="confirmation-signature">— Jorge</p>
+      <a class="btn-primary" href="/">Volver al portafolio</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  .confirmation {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: 100svh;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: var(--space-2xl) clamp(var(--space-md), 5vw, var(--space-xl));
+  }
+
+  h1 {
+    margin-bottom: var(--space-md);
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+
+  .confirmation-message {
+    max-width: 44ch;
+    color: var(--on-surface-variant);
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+
+  .confirmation-signature {
+    margin-block: var(--space-sm) var(--space-xl);
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+</style>
