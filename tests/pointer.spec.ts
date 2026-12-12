@@ -1,16 +1,20 @@
 import { test, expect } from "@playwright/test";
 
-test("el cursor propio solo existe donde hay ratón", async ({ page }, testInfo) => {
-  await page.goto("/");
+for (const path of ["/", "/gracias/"]) {
+  test(`el cursor propio sigue al ratón en ${path}`, async ({ page }, testInfo) => {
+    await page.goto(path);
 
-  const touch = testInfo.project.use.hasTouch === true;
-  const display = await page.locator("[data-cursor]").evaluate((el) => getComputedStyle(el).display);
-  const bodyCursor = await page.evaluate(() => getComputedStyle(document.body).cursor);
+    const touch = testInfo.project.use.hasTouch === true;
+    await expect(page.locator("[data-cursor]")).toHaveCSS("display", touch ? "none" : "block");
+    await expect(page.locator("body")).toHaveCSS("cursor", touch ? "auto" : "none");
 
-  expect(display).toBe(touch ? "none" : "block");
-  // En táctil el cursor nativo nunca se oculta: no hay cursor que reemplazar.
-  expect(bodyCursor).toBe(touch ? "auto" : "none");
-});
+    if (!touch) {
+      await page.mouse.move(120, 80);
+      await expect(page.locator("[data-cursor-cross]")).toHaveCSS("left", "120px");
+      await expect(page.locator("[data-cursor-cross]")).toHaveCSS("top", "80px");
+    }
+  });
+}
 
 test("las tarjetas de proyecto se elevan al pasar el ratón", async ({ page }, testInfo) => {
   test.skip(testInfo.project.use.hasTouch === true, "en táctil no hay hover que probar");
@@ -91,7 +95,7 @@ test("las animaciones del hero no bloquean el hover de botones ni de la fotograf
     )
   );
 
-  const btnPrimary = page.locator(".btn-primary");
+  const btnPrimary = page.locator(".hero .btn-primary");
   await btnPrimary.hover();
   await expect(btnPrimary).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -2)");
 

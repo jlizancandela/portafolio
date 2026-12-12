@@ -1,0 +1,62 @@
+.contact-error {
+  color: var(--error);
+}
+
+.contact-error:empty {
+  margin-top: calc(-1 * var(--space-md));
+}
+
+.contact-submit[aria-disabled="true"] {
+  opacity: .7;
+}
+
+.contact-confirmation {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: clamp(var(--space-lg), 6vw, var(--space-xl));
+  overflow: auto;
+  border: 0;
+  border-radius: var(--space-md);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-card);
+  cursor: auto;
+}
+
+.contact-confirmation::backdrop {
+  background: color-mix(in srgb, var(--inverse-surface) 70%, transparent);
+  cursor: auto;
+}
+
+.contact-confirmation h2 {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.75rem, 5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.contact-confirmation p {
+  color: var(--on-surface-variant);
+}
+
+.contact-confirmation .contact-confirmation-signature {
+  margin-block: var(--space-xs) var(--space-lg);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.contact-confirmation button {
+  border: 0;
+  cursor: pointer !important;
+}
+
+.contact-confirmation button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+body:has(.contact-confirmation[open]) .cursor {
+  visibility: hidden;
+}
